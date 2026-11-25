@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createCodocSearchTransport, waitForSearchSlot } from '../src/infrastructure/api/codocSearchTransport';
 
-const SEARCH_URL = 'https://www.codoc.site/api/journeys/routes/places/themed?themes=bars,religious';
+const SEARCH_URL = 'https://www.codoc.site/api/walks/v1/places/themed?themes=bars,religious';
 
 test('Android filter replacement waits for the previous server search and preserves the combined query', async () => {
   const delays: number[] = [];

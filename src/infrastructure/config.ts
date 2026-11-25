@@ -19,7 +19,7 @@ export const config: AppConfig = {
   codocApiUrl:
     readEnv('VITE_CODOC_API_URL') ??
     (import.meta.env.DEV ? '' : 'https://www.codoc.site'),
-  placesEndpoint: readEnv('VITE_PLACES_ENDPOINT') ?? '/api/journeys/routes/places/themed',
+  placesEndpoint: readEnv('VITE_PLACES_ENDPOINT') ?? '/api/walks/v1/places/themed',
   photonUrl: readEnv('VITE_PHOTON_URL') ?? 'https://photon.komoot.io/api/',
   codocAuthToken: readEnv('VITE_CODOC_TOKEN') ?? null,
   mock: readEnv('VITE_MOCK') === '1',

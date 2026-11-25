@@ -10,8 +10,8 @@ const codocHouse = (point: { lat: number; lng: number }, id = 1709, name = 'До
 });
 
 test.beforeEach(async ({ page }) => {
-  await page.route('**/api/journeys/buildings/nearby?**', request => request.fulfill({ json: [codocHouse(house)] }));
-  await page.route('**/api/journeys/routes/places**', request => request.fulfill({ json: { available: true, places: [], source: 'codoc' } }));
+  await page.route('**/api/walks/v1/buildings/nearby?**', request => request.fulfill({ json: [codocHouse(house)] }));
+  await page.route('**/api/walks/v1/places**', request => request.fulfill({ json: { available: true, places: [], source: 'codoc' } }));
   await page.route('https://apidata.mos.ru/**', request => request.fulfill({ json: { features: [] } }));
   await page.route(/https:\/\/(?:[abc]\.)?tile\.openstreetmap\.org\//, request => request.abort());
   await page.route('**/reverse?**', request => request.fulfill({ json: { features: [{ geometry: { coordinates: [start.lng, start.lat] },
@@ -49,7 +49,7 @@ test('record start-stop persists full GPS, factual report and preview across an 
   await page.route('https://p1.citywalls.ru/photo_test.jpg', route => route.fulfill({
     contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="60"><rect width="80" height="60" fill="#dfeae2"/></svg>',
   }));
-  await page.route('**/api/journeys/buildings/nearby?**', request => request.fulfill({ json: [
+  await page.route('**/api/walks/v1/buildings/nearby?**', request => request.fulfill({ json: [
     codocHouse(house), codocHouse(rightHouse, 1710, 'Дом справа'),
   ] }));
   await page.addInitScript(() => {
@@ -190,7 +190,7 @@ test('an interrupted browser journal is recovered into the archive and can be de
 
 test('selected addresses center the map, close the drawer and discover houses around both anchors', async ({ page }) => {
   const next = { lat: 59.945, lng: 30.29 };
-  await page.route('**/api/journeys/buildings/nearby?**', request => request.fulfill({ json: [codocHouse(start, 1709, 'Найденный дом 1'), codocHouse(next, 1710, 'Найденный дом 2')] }));
+  await page.route('**/api/walks/v1/buildings/nearby?**', request => request.fulfill({ json: [codocHouse(start, 1709, 'Найденный дом 1'), codocHouse(next, 1710, 'Найденный дом 2')] }));
   await page.route('**/api/?**', request => {
     const second = new URL(request.request().url()).searchParams.get('q')!.includes('Второй');
     const point = second ? next : start;
@@ -241,7 +241,7 @@ test('changing a filter removes the old discovery and a stalled source cannot ke
   if (await page.locator('.app__mobile-bar').isVisible()) await page.getByRole('button', { name: '📍 Маршрут', exact: true }).click();
   await page.getByRole('button', { name: 'Исторические дома', exact: true }).click();
   await expect(page.locator('.poi-marker')).toHaveCount(0);
-  await page.route('**/api/journeys/routes/places**', () => {}); // Deliberately unanswered codoc source.
+  await page.route('**/api/walks/v1/places**', () => {}); // Deliberately unanswered codoc source.
   await page.clock.install();
   await page.getByRole('button', { name: 'Бары', exact: true }).click();
   await expect(page.locator('.app__header-meta')).toContainText('Ищем точки');

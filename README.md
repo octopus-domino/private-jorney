@@ -6,9 +6,9 @@
 ## Стек
 
 React 18 + TypeScript + Vite + Leaflet + OpenStreetMap
-+ CoDoc `/api/journeys/buildings/*` и `/api/journeys/routes/places*` (все подборки интересных мест)
++ CoDoc `/api/walks/v1/buildings/*` и `/api/walks/v1/places*` (все подборки интересных мест)
 + Overpass (только дорожный граф после записи прогулки)
-+ CoDoc backend `/api/journeys/routes/road` (пешеходный маршрут)
++ CoDoc backend `/api/routing/v1/road` (пешеходный маршрут)
 + Photon (геокодер, тот же, что проксирует бэк)
 
 Полное описание версии 1.0.10: [назначение, сценарии, источники, архитектура, кеши и ограничения](docs/application-description.html).

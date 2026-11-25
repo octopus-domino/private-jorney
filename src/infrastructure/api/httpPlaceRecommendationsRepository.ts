@@ -83,7 +83,7 @@ export class HttpPlaceRecommendationsRepository implements PlaceRepository {
       }
       const url = joinUrl(
         this.baseUrl,
-        `/api/journeys/routes/places/themed?${query}`,
+        `/api/walks/v1/places/themed?${query}`,
       );
       return this.fetchPlaceResult(url, signal);
     }, params.signal);
@@ -104,7 +104,7 @@ export class HttpPlaceRecommendationsRepository implements PlaceRepository {
       });
       const url = joinUrl(
         this.baseUrl,
-        `/api/journeys/routes/places?${query}`,
+        `/api/walks/v1/places?${query}`,
       );
       return this.fetchPlaceResult(url, signal);
     }, params.signal);
@@ -148,7 +148,7 @@ export class HttpPlaceRecommendationsRepository implements PlaceRepository {
 
   async themes(signal?: AbortSignal): Promise<string[]> {
     if (themesCache) return themesCache;
-    const url = joinUrl(this.baseUrl, '/api/journeys/routes/places/themes');
+    const url = joinUrl(this.baseUrl, '/api/walks/v1/places/themes');
     const response = await this.http(url, {
       signal,
       headers: config.codocAuthToken

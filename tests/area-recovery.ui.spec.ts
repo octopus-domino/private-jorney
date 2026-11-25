@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('Petersburg route does not restart discovery; failed larger-area refresh retains matching points and can retry', async ({ page }) => {
   const requests: string[] = [];
   let fail = false;
-  await page.route('**/api/journeys/routes/places/themed?**', async route => {
+  await page.route('**/api/walks/v1/places/themed?**', async route => {
     requests.push(route.request().url());
     if (fail) return route.fulfill({ status: 503, json: { error: 'journey.route.places-unavailable' } });
     await route.fulfill({ json: { available: true, source: 'CoDoc', places: [

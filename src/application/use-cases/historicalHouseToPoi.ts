@@ -3,7 +3,7 @@ import type { HistoricalHouseDto } from '../../domain/HistoricalHouse';
 import type { Poi } from '../../domain/Poi';
 
 /**
- * Конвертер ответа /api/journeys/buildings/nearby → Poi.
+ * Конвертер ответа /api/walks/v1/buildings/nearby → Poi.
  * Все поля BuildingHistoryService.Info переносятся в facts и details.
  */
 export function historicalHouseToPoi(dto: HistoricalHouseDto): Poi {

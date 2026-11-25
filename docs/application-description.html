@@ -233,10 +233,10 @@ details{border:1px solid var(--border);border-radius:7px;padding:12px 15px;margi
 <h2>20. Внешние контракты</h2>
 <p>Ниже перечислены используемые пути. Параметры URL кодируются; реальные ключи и токены в документ не включены.</p>
 <div class="scroll"><table><thead><tr><th>Источник</th><th>Метод и путь</th><th>Назначение</th></tr></thead><tbody>
-<tr><td>CoDoc</td><td><code>GET /api/journeys/buildings/nearby</code></td><td>Исторические дома по lon, lat, радиусу и лимиту</td></tr>
-<tr><td>CoDoc</td><td><code>GET /api/journeys/routes/places/themed</code></td><td>Подборка по теме и координатам</td></tr>
-<tr><td>CoDoc</td><td><code>GET /api/journeys/routes/places</code></td><td>Достопримечательности</td></tr>
-<tr><td>CoDoc</td><td><code>POST /api/journeys/routes/road</code></td><td>Пеший участок между start и end</td></tr>
+<tr><td>CoDoc</td><td><code>GET /api/walks/v1/buildings/nearby</code></td><td>Исторические дома по lon, lat, радиусу и лимиту</td></tr>
+<tr><td>CoDoc</td><td><code>GET /api/walks/v1/places/themed</code></td><td>Подборка по теме и координатам</td></tr>
+<tr><td>CoDoc</td><td><code>GET /api/walks/v1/places</code></td><td>Достопримечательности</td></tr>
+<tr><td>CoDoc</td><td><code>POST /api/routing/v1/road</code></td><td>Пеший участок между start и end</td></tr>
 <tr><td>Photon</td><td><code>GET /api/?q=…</code>, <code>GET /reverse?lat=…&amp;lon=…</code></td><td>Поиск адреса и запасное определение адреса по координатам</td></tr>
 <tr><td>Citywalls</td><td><code>/map_around.html</code>, <code>/include/map_handler.php</code>, <code>/house{id}.html</code></td><td>Сессия карты, геоданные и историческая статья</td></tr>
 <tr><td>Наш Санкт-Петербург</td><td><code>/public_api/maps/get_nearest/</code>, <code>/facilities/search/ajax/</code></td><td>Поиск дома по координатам либо адресу</td></tr>
@@ -247,7 +247,7 @@ details{border:1px solid var(--border);border-radius:7px;padding:12px 15px;margi
 <tr><td>Avito</td><td><code>GET /js/1/map/items</code></td><td>Квартиры в продаже в пределах области</td></tr>
 <tr><td>Overpass</td><td><code>/api/interpreter</code></td><td>Только пешеходный дорожный коридор после записи</td></tr>
 </tbody></table></div>
-<details><summary>Пример: построение одного пешего участка</summary><pre><code>POST https://www.codoc.site/api/journeys/routes/road
+<details><summary>Пример: построение одного пешего участка</summary><pre><code>POST https://www.codoc.site/api/routing/v1/road
 Content-Type: application/json
 
 {

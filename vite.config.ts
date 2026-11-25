@@ -12,6 +12,14 @@ export default defineConfig({
   server: {
     port: 5174,
     proxy: {
+      '/api/routing/': {
+        target: process.env.ROUTING_SERVICE_URL || 'https://www.codoc.site',
+        changeOrigin: true,
+      },
+      '/api/walks/': {
+        target: process.env.ROUTING_SERVICE_URL || 'https://www.codoc.site',
+        changeOrigin: true,
+      },
       '/api/journeys': {
         // www.codoc.site напрямую — без 301-редиректа, иначе fetch уйдёт
         // на www в обход прокси, и CORS/валидация отвалится.

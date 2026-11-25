@@ -83,7 +83,7 @@ export class HttpHistoricalHouseRepository implements HistoricalHouseRepository 
 
       const url = joinUrl(
         this.baseUrl,
-        `/api/journeys/buildings/nearby?${query}`,
+        `/api/walks/v1/buildings/nearby?${query}`,
       );
       const response = await this.http(url, {
         signal,
@@ -102,7 +102,7 @@ export class HttpHistoricalHouseRepository implements HistoricalHouseRepository 
     signal?: AbortSignal,
   ): Promise<HistoricalHouseDto | null> {
     const query = new URLSearchParams({ lon: String(lon), lat: String(lat) });
-    const url = joinUrl(this.baseUrl, `/api/journeys/buildings?${query}`);
+    const url = joinUrl(this.baseUrl, `/api/walks/v1/buildings?${query}`);
     const response = await this.http(url, { signal, headers: authHeaders() });
     if (response.status === 404) return null;
     if (!response.ok) throw new Error(`buildings: ${response.status}`);

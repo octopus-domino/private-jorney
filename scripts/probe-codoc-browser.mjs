@@ -10,7 +10,7 @@ try {
     const started = performance.now(), controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 75000);
     try {
-      const response = await fetch('https://www.codoc.site/api/journeys/buildings/nearby?lon=30.27&lat=59.94&limit=200&radiusKm=1&beforeYear=0',
+      const response = await fetch('https://www.codoc.site/api/walks/v1/buildings/nearby?lon=30.27&lat=59.94&limit=200&radiusKm=1&beforeYear=0',
         { headers: { Accept: 'application/json' }, signal: controller.signal });
       const body = await response.json();
       return { origin: location.origin, status: response.status, count: Array.isArray(body) ? body.length : null,

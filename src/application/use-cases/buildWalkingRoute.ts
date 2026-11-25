@@ -13,7 +13,7 @@ export interface BuildRouteResult {
 
 /**
  * Последовательно строит маршрут по парам точек.
- * Бэк /api/journeys/routes/road принимает только {start, end, mode},
+ * Бэк /api/routing/v1/road принимает только {start, end, mode},
  * поэтому N точек = N-1 запросов.
  *
  * Если сегмент не построился — НЕ подставляем прямую линию:

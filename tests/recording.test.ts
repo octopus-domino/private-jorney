@@ -330,7 +330,7 @@ test('discovery restores the exact house request and fetch transport from workin
     const repository = new CodocAreaPoiRepository(new HttpHistoricalHouseRepository('https://www.codoc.site'),
       { search: async () => ({ available: true, source: 'codoc', places: [] }), themes: async () => [] });
     const points = await repository.search({ anchors: [{ lat: 59.96321, lng: 30.34621 }], radiusMeters: 800, categoryIds: ['historical-house'] });
-    assert.equal(captured?.url, 'https://www.codoc.site/api/journeys/buildings/nearby?lon=30.34621&lat=59.96321&limit=200&radiusKm=1&beforeYear=0');
+    assert.equal(captured?.url, 'https://www.codoc.site/api/walks/v1/buildings/nearby?lon=30.34621&lat=59.96321&limit=200&radiusKm=1&beforeYear=0');
     assert.equal(new Headers(captured?.options?.headers).get('Accept'), 'application/json');
     assert.equal(points[0]?.name, 'Дом');
   } finally { globalThis.fetch = original; }

@@ -1,6 +1,6 @@
 export type CodocFetch = (url: string, options?: RequestInit) => Promise<Response>;
 
-const SEARCH_PATH = /^\/api\/journeys\/(routes\/places(?:\/themed)?|buildings\/nearby)$/;
+const SEARCH_PATH = /^\/api\/walks\/v1\/(places(?:\/themed)?|buildings\/nearby)$/;
 const MAX_RETRIES = 8;
 const MAX_DELAY_MS = 5000;
 const INITIAL_DELAY_MS = 1000;

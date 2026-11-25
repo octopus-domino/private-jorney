@@ -22,7 +22,7 @@ export class HttpRoutePlanner implements RoutePlanner {
     to: { lat: number; lng: number },
     signal?: AbortSignal,
   ): Promise<WalkingRoute> {
-    const url = joinUrl(this.baseUrl, '/api/journeys/routes/road');
+    const url = joinUrl(this.baseUrl, '/api/routing/v1/road');
     const body = {
       start: { longitude: from.lng, latitude: from.lat },
       end: { longitude: to.lng, latitude: to.lat },
