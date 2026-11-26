@@ -242,10 +242,12 @@ test('changing a filter removes the old discovery and a stalled source cannot ke
   await page.getByRole('button', { name: 'Исторические дома', exact: true }).click();
   await expect(page.locator('.poi-marker')).toHaveCount(0);
   await page.route('**/api/walks/v1/places**', () => {}); // Deliberately unanswered codoc source.
+  const searchStarted = page.waitForRequest('**/api/walks/v1/places**');
   await page.clock.install();
   await page.getByRole('button', { name: 'Бары', exact: true }).click();
   await expect(page.locator('.app__header-meta')).toContainText('Ищем точки');
   await page.clock.runFor(500);
+  await searchStarted;
   await page.clock.fastForward(21000);
   await expect(page.locator('.app__header-meta')).toContainText('Ищем точки');
   await page.clock.fastForward(71000);

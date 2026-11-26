@@ -88,7 +88,7 @@ test('route survives reload and hides all unrelated markers until explicitly sho
 });
 
 test('ready-made walks open from the map with all ordered stops and survive reload', async ({ page }) => {
-  await page.route('**/api/journeys/**', request => request.fulfill({ json: { available: true, places: [] } }));
+  await page.route('**/api/walks/v1/places**', request => request.fulfill({ json: { available: true, places: [] } }));
   await page.getByRole('button', { name: 'Готовые прогулки', exact: true }).click();
   const catalog = page.getByRole('dialog', { name: 'Готовые прогулки', exact: true });
   await expect(catalog.getByRole('heading', { name: 'Императорский детектив' })).toBeVisible();
@@ -147,7 +147,9 @@ test('ordinary map tap opens the same house profile, Citywalls paragraphs and ph
   await page.route('**/w/api.php?**', (request) => request.fulfill({ json: { query: { pages: [] } } }));
   await page.route('**/history-source?**', async (request) => {
     const url = new URL(new URL(request.request().url()).searchParams.get('url')!);
-    if (url.pathname === '/facilities/search/ajax/') {
+    if (url.pathname === '/public_api/maps/get_nearest/') {
+      await request.fulfill({ json: { buildings: [{ id: 36556, latitude: addressPoint.lat, longitude: addressPoint.lng, full_address: address }] } });
+    } else if (url.pathname === '/facilities/search/ajax/') {
       await request.fulfill({ json: [{ data: 36556, lat: addressPoint.lat, lon: addressPoint.lng, main_address: address }] });
     } else if (url.hostname === 'api.openstreetmap.org') {
       await request.fulfill({ contentType: 'text/xml', body: '<osm version="0.6"></osm>' });
@@ -156,9 +158,10 @@ test('ordinary map tap opens the same house profile, Citywalls paragraphs and ph
     } else await request.fallback();
   });
   await page.route('https://p2.citywalls.ru/**', (request) => request.fulfill({ contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j3ioAAAAASUVORK5CYII=', 'base64') }));
-  await expect.poll(() => page.locator('.poi-marker').count()).toBeGreaterThan(0);
+  await page.goto(`/?points=${addressPoint.lat},${addressPoint.lng}`);
+  await expect(page.locator('.anchor-marker')).toBeVisible();
   const box = await page.locator('.map-view').boundingBox();
-  await page.locator('.map-view').click({ position: { x: box!.width / 2, y: box!.height / 2 } });
+  await page.locator('.map-view').click({ position: { x: box!.width / 2 + 17, y: box!.height / 2 } });
   const card = page.getByRole('dialog', { name: 'Информация о месте', exact: true });
   await expect(card.getByRole('tab', { name: 'О доме' })).toBeVisible();
   await expect(card.locator('.place-history__photo')).toHaveAttribute('src', 'https://p2.citywalls.ru/photo_9-9530.jpg');
