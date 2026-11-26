@@ -1,5 +1,6 @@
 ﻿import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import type { Route } from '@playwright/test';
 
 const start = { lat: 59.94, lng: 30.27 };
 const house = { lat: 59.9401, lng: 30.2703 };
@@ -242,18 +243,22 @@ test('changing a filter removes the old discovery and a stalled source cannot ke
   if (await page.locator('.app__mobile-bar').isVisible()) await page.getByRole('button', { name: '📍 Маршрут', exact: true }).click();
   await page.getByRole('button', { name: 'Исторические дома', exact: true }).click();
   await expect(page.locator('.poi-marker')).toHaveCount(0);
-  await page.route('**/api/walks/v1/places**', () => {}); // Deliberately unanswered codoc source.
-  const searchStarted = page.waitForRequest('**/api/walks/v1/places/themed?**');
-  await page.getByRole('button', { name: 'Бары', exact: true }).click();
-  await expect(page.locator('.app__header-meta')).toContainText('Ищем точки');
-  await page.clock.runFor(500);
-  await searchStarted;
-  await page.clock.runFor(21000);
-  await expect(page.locator('.app__header-meta')).toContainText('Ищем точки');
-  await page.clock.runFor(71000);
-  await expect(page.locator('.app__header-meta')).toContainText('Не удалось обновить места');
-  await expect(page.locator('.app__header-meta').getByRole('button', { name: 'Повторить' })).toBeVisible();
-  await expect(page.locator('.poi-marker')).toHaveCount(0);
+  let stalled: Route | undefined;
+  await page.route('**/api/walks/v1/places/themed?**', route => { stalled = route; });
+  try {
+    await page.getByRole('button', { name: 'Бары', exact: true }).click();
+    await expect(page.locator('.app__header-meta')).toContainText('Ищем точки');
+    await page.clock.runFor(500);
+    await expect.poll(() => Boolean(stalled)).toBe(true);
+    await page.clock.runFor(21000);
+    await expect(page.locator('.app__header-meta')).toContainText('Ищем точки');
+    await page.clock.runFor(71000);
+    await expect(page.locator('.app__header-meta')).toContainText('Не удалось обновить места');
+    await expect(page.locator('.app__header-meta').getByRole('button', { name: 'Повторить' })).toBeVisible();
+    await expect(page.locator('.poi-marker')).toHaveCount(0);
+  } finally {
+    await stalled?.abort().catch(() => undefined);
+  }
 });
 
 test('searches historic buildings by architect and keeps the selected result in the draft', async ({ page }) => {
