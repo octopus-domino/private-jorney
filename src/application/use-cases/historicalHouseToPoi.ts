@@ -32,6 +32,7 @@ export function historicalHouseToPoi(dto: HistoricalHouseDto): Poi {
       heritageStatus: dto.heritageStatus ?? undefined,
       historicalFacts: facts,
       sourceUrl: dto.sourceUrl ?? undefined,
+      source: dto.source ?? undefined,
     },
   };
 }

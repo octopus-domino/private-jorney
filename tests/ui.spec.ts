@@ -96,8 +96,8 @@ test('ready-made walks open from the map with all ordered stops and survive relo
   await expect(page.getByRole('textbox', { name: 'Название прогулки' })).toHaveValue('Императорский детектив');
   await expect.poll(() => page.evaluate(() => {
     const drafts = JSON.parse(localStorage.getItem('private-walks/drafts/v1') || '[]');
-    return drafts.find((draft: { title: string }) => draft.title === 'Императорский детектив')?.selectedPoiIds.length;
-  })).toBe(4);
+    return drafts.find((draft: { title: string }) => draft.title === 'Императорский детектив')?.selectedPoiIds;
+  })).toEqual(['preset-spb-castle', 'preset-spb-garden', 'preset-spb-mars', 'preset-spb-savior']);
   await page.reload();
   await expect(page.getByRole('textbox', { name: 'Название прогулки' })).toHaveValue('Императорский детектив');
 });

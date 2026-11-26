@@ -8,6 +8,14 @@ export interface SharedWalkPoint {
   description?: string;
   sourceUrl?: string;
   poiId?: string;
+  note?: string;
+  photoReference?: string;
+  source?: string;
+  theme?: string;
+  architect?: string;
+  visitStatus?: string;
+  inOsm?: boolean;
+  schedule?: Record<string, { working_hours?: { from: string; to: string }[] }>;
   /** id категорий из PoiCategory — по ним основной продукт восстановит иконку/цвет */
   categoryIds?: string[];
   buildingHistoryId?: number;

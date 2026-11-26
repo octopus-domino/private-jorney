@@ -25,6 +25,7 @@ import { EntryPanel } from '../components/EntryPanel';
 import { RouteSummary } from '../components/RouteSummary';
 import { LegendBar } from '../components/LegendBar';
 import { ShareModal } from '../components/ShareModal';
+import { HistoricalHouseSearch } from '../components/HistoricalHouseSearch';
 import { SpotCard } from '../components/SpotCard';
 import { PoiDetailCard } from '../components/PoiDetailCard';
 import { SavedRoutesModal } from '../components/SavedRoutesModal';
@@ -523,6 +524,10 @@ export function PlanPage({ onHome, onRecord }: { onHome?(): void; onRecord?(): v
                 selectedIds={draft.selectedCategoryIds}
                 onToggle={toggleCategory}
               />
+              {draft.area.anchors[0] && <HistoricalHouseSearch
+                key={`${draft.area.anchors[0].lat}:${draft.area.anchors[0].lng}`}
+                anchor={draft.area.anchors[0]} radius={draft.area.radiusMeters}
+                add={useWalkStore.getState().addCustomPoi} />}
             </section>
 
             <section className="panel">
@@ -764,7 +769,7 @@ export function PlanPage({ onHome, onRecord }: { onHome?(): void; onRecord?(): v
       )}
 
       {shareWalk && (
-        <ShareModal walk={shareWalk} onClose={() => setShareWalk(null)} />
+        <ShareModal walk={shareWalk} onClose={() => setShareWalk(null)} onNote={useWalkStore.getState().setPointNote} />
       )}
     </div>
   );

@@ -12,6 +12,7 @@ export interface WalkDraft {
   area: SearchArea;
   selectedCategoryIds: string[];
   selectedPoiIds: string[];
+  pointNotes?: Record<string, string>;
   savedPois?: Poi[];
   savedRoute?: WalkingRoute | null;
   savedFailedSegments?: number[];

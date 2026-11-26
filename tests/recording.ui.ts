@@ -104,7 +104,7 @@ test('record start-stop persists full GPS, factual report and preview across an 
   // Native assets are bundled. In Vite keep only the local app server reachable while all sources are offline.
   await page.route('**/history-source?**', request => request.abort('internetdisconnected'));
   await page.route('**/reverse?**', request => request.abort('internetdisconnected'));
-  await page.reload();
+  await page.reload({ waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: 'Записать прогулку' }).click();
   await page.locator('.recording-list__open').click();
   await expect(page.locator('.walk-report__preview')).toHaveJSProperty('complete', true);
@@ -162,7 +162,7 @@ for (const stationary of [true, false]) test(`${stationary ? 'a one-location' : 
   } else await expect(map.locator('.leaflet-overlay-pane path')).toHaveCount(3);
   const before = requests;
   await page.route(/https:\/\/(?:[abc]\.)?tile\.openstreetmap\.org\//, route => { requests++; return route.abort('internetdisconnected'); });
-  await page.reload();
+  await page.reload({ waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: 'Записать прогулку', exact: true }).click();
   await page.locator('.recording-list__open').click();
   await expect(map.locator('.leaflet-container')).toHaveCSS('opacity', '1');
@@ -236,24 +236,49 @@ test('long route names wrap inside saved cards without horizontal overflow', asy
 });
 
 test('changing a filter removes the old discovery and a stalled source cannot keep searching forever', async ({ page }) => {
+  await page.clock.install();
   await page.goto(`/?points=${start.lat},${start.lng}&categories=historical-house`);
   await expect(page.locator('.app__header-meta')).toContainText('1 точек рядом');
   if (await page.locator('.app__mobile-bar').isVisible()) await page.getByRole('button', { name: '📍 Маршрут', exact: true }).click();
   await page.getByRole('button', { name: 'Исторические дома', exact: true }).click();
   await expect(page.locator('.poi-marker')).toHaveCount(0);
   await page.route('**/api/walks/v1/places**', () => {}); // Deliberately unanswered codoc source.
-  const searchStarted = page.waitForRequest('**/api/walks/v1/places**');
-  await page.clock.install();
+  const searchStarted = page.waitForRequest('**/api/walks/v1/places/themed?**');
   await page.getByRole('button', { name: 'Бары', exact: true }).click();
   await expect(page.locator('.app__header-meta')).toContainText('Ищем точки');
   await page.clock.runFor(500);
   await searchStarted;
-  await page.clock.fastForward(21000);
+  await page.clock.runFor(21000);
   await expect(page.locator('.app__header-meta')).toContainText('Ищем точки');
-  await page.clock.fastForward(71000);
+  await page.clock.runFor(71000);
   await expect(page.locator('.app__header-meta')).toContainText('Не удалось обновить места');
   await expect(page.locator('.app__header-meta').getByRole('button', { name: 'Повторить' })).toBeVisible();
   await expect(page.locator('.poi-marker')).toHaveCount(0);
+});
+
+test('searches historic buildings by architect and keeps the selected result in the draft', async ({ page }) => {
+  let search: URL | undefined;
+  await page.route('**/api/walks/v1/buildings/nearby?**', request => {
+    search = new URL(request.request().url());
+    return request.fulfill({ json: [{
+      ...codocHouse(house, 101, 'Исторический дом'), constructionYear: 1860,
+      architect: 'Fixture architect', style: 'Classicism', source: 'HOITH',
+    }] });
+  });
+  await page.goto(`/?points=${start.lat},${start.lng}`);
+  if (await page.locator('.app__mobile-bar').isVisible())
+    await page.getByRole('button', { name: '📍 Маршрут', exact: true }).click();
+  await page.getByText('Поиск исторических зданий', { exact: true }).click();
+  await page.getByLabel('Адрес, архитектор или стиль').fill('Fixture architect');
+  await expect(page.getByLabel('Год постройки до')).toHaveValue('0');
+  await page.getByRole('button', { name: 'Найти здания' }).click();
+  await expect(page.getByText(/Год: 1860.*Fixture architect/)).toBeVisible();
+  expect(search?.searchParams.get('q')).toBe('Fixture architect');
+  expect(search?.searchParams.get('beforeYear')).toBe('0');
+  await page.getByRole('button', { name: 'Добавить в маршрут', exact: true }).click();
+  await expect(page.locator('.selection__name')).toHaveText(/Исторический дом/);
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('private-walks/drafts/v1') ?? '[]')
+    .at(0)?.savedPois?.find((poi: { id: string }) => poi.id === 'history:101')?.details?.source)).toBe('HOITH');
 });
 
 test('Moscow house card shows official technical data and restores it without another API request', async ({ page }) => {
