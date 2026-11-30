@@ -44,6 +44,7 @@ interface WalkState {
   poiDetailId: string | null;
 
   setTitle(title: string): void;
+  setPointNote(poiId: string, note: string): void;
   setView(view: PlanView): void;
 
   addAnchor(anchor: AnchorPoint): void;
@@ -135,6 +136,13 @@ export const useWalkStore = create<WalkState>((set, get) => ({
 
   setTitle(title) {
     set({ draft: patchDraft(get().draft, { title }) });
+  },
+  setPointNote(poiId, note) {
+    const draft = get().draft;
+    const pointNotes = { ...draft.pointNotes };
+    if (note.trim()) pointNotes[poiId] = note.trim().slice(0, 500);
+    else delete pointNotes[poiId];
+    set({ draft: patchDraft(draft, { pointNotes }) });
   },
 
   setView(view) {

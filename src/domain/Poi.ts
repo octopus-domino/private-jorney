@@ -12,6 +12,11 @@ export interface PoiDetails {
   mysticalFacts?: string[];
   sourceUrl?: string;
   photos?: string[];
+  source?: string;
+  theme?: string;
+  visitStatus?: string;
+  inOsm?: boolean;
+  schedule?: Record<string, { working_hours?: { from: string; to: string }[] }>;
 }
 
 export interface Poi {

@@ -17,6 +17,7 @@ export const savedWalkSchema = z.object({
   id: z.string(), title: z.string(), createdAt: z.string(), updatedAt: z.string(), view: z.enum(['map', 'list']),
   area: z.object({ radiusMeters: z.number().positive(), anchors: z.array(z.object({ id: z.string(), lat: coordinate, lng: coordinate, label: z.string().optional() })) }),
   selectedCategoryIds: z.array(z.string()), selectedPoiIds: z.array(z.string()),
+  pointNotes: z.record(z.string(), z.string().max(500)).optional(),
   savedPois: z.array(poiSchema).optional(), savedRoute: route.nullable().optional(), savedFailedSegments: z.array(z.number().int().nonnegative()).optional(),
   city: z.string().optional(),
 });

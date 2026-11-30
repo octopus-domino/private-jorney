@@ -31,6 +31,11 @@ export function placeToPoi(dto: PlaceDto, categoryId: string): Poi {
       mysticalFacts: isMystic && dto.description ? [dto.description] : undefined,
       historicalFacts: !isMystic && dto.description ? [dto.description] : undefined,
       sourceUrl: dto.url,
+      source,
+      theme: dto.meta?.theme ?? (isMystic ? 'mystic' : undefined),
+      visitStatus: dto.visitStatus ?? undefined,
+      inOsm: dto.inOsm ?? undefined,
+      schedule: dto.schedule,
       photos: dto.photoReference ? [dto.photoReference] : undefined,
     },
   };

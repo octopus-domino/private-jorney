@@ -28,7 +28,7 @@ export interface PlaceDto {
   longitude: number;
   latitude: number;
   url: string;
-  schedule?: unknown;
+  schedule?: Record<string, { working_hours?: { from: string; to: string }[] }>;
   openingHours?: string | null;
   photoReference?: string | null;
   visitStatus?: string | null;

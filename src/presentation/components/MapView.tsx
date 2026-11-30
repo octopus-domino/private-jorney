@@ -204,6 +204,7 @@ export function MapView({
       map.remove();
       mapRef.current = null;
       clusterRef.current = null;
+      fittedRouteRef.current = null;
     };
   }, []);
 
