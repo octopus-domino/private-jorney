@@ -1,0 +1,19 @@
+.journey-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+}
+.journey-legal-dialog {
+  max-width: min(calc(100vw - 2rem), 75ch);
+  max-height: 85dvh;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid currentColor;
+  border-radius: .75rem;
+  color: #23322a;
+  background: #fff;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.journey-legal-dialog::backdrop { background: rgb(0 0 0 / 55%); }
+.journey-legal-links :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.journey-legal-text { white-space: pre-wrap; }

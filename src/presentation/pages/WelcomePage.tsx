@@ -1,4 +1,5 @@
 import { ReadyWalks } from '../components/ReadyWalks';
+import { JourneyLegal } from '../components/JourneyLegal';
 
 interface WelcomeProps { onExplore(): void; onRecord(): void; onGuide(): void; active: boolean }
 
@@ -21,7 +22,7 @@ export function WelcomePage({ onExplore, onRecord, onGuide, active }: WelcomePro
       <Feature number="02" title="Найдите повод свернуть" text="Выберите точку, область и интересы. Добавьте понравившиеся места в маршрут или избранное." />
       <Feature number="03" title="Оставьте прогулку себе" text="От первого шага до последнего: путь, его схема и рассказ о встреченных местах в одной записи." />
     </section>
-    <footer className="journey-home__footer"><span>Больше замечать. Меньше спешить.</span><button className="journey-link" onClick={onGuide}>Что можно узнать о домах →</button></footer>
+    <footer className="journey-home__footer"><span>Больше замечать. Меньше спешить.</span><button className="journey-link" onClick={onGuide}>Что можно узнать о домах →</button><JourneyLegal /></footer>
   </main>;
 }
 
