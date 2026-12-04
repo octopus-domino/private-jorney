@@ -1,0 +1,49 @@
+Private Journey Personal and Educational Use License 1.0
+
+1. Licensor and scope
+
+Private Journey PEUL 1.0 is a separate license for proprietary Private Journey software components. The Licensor is Трапезникова Ксения Юрьевна (official English spelling: Trapeznikova Kseniia), an individual in the Russian Federation. Official contact: contact@codoc.site.
+
+This License covers source and object code, protected elements of algorithm implementations and documentation expressly identified by the Licensor in the approved schedule. The schedule identifies the repository, path, version and SHA and, where applicable, the artifact. Naming standalone web, embedded or Android does not by itself include them in the schedule.
+
+Exclusive rights remain with their holders. The License uses the Source Available model. Third-party libraries, geodata, maps, routing datasets, images, text and other third-party material remain subject to their own terms. This License does not cover CoDoc, trademarks or user materials.
+
+2. Granted rights, territory and term
+
+The Licensor grants a non-exclusive, royalty-free license to study and download source code, reproduce, compile, install and run, self-host, modify and make necessary backup copies within the purposes below. The territory is worldwide where use is lawful. The term is the remaining duration of the relevant exclusive right, subject to termination under section 6. Updates, support and availability of external services are not guaranteed.
+
+Personal use is permitted for an individual's own non-commercial purposes. It does not cover access by the general public or use in paid work, business or services.
+
+Educational institutions and participants in eligible educational and non-commercial research projects may use, self-host and modify the software, provide access to learners, teachers, staff or project participants and supply necessary educational copies and modifications within that group. Recipients use educational copies directly under this License. Tuition alone does not disqualify an educational use. Selling the software as a standalone product, providing a standalone commercial service, conducting commercial research and publicly distributing builds outside the eligible group are outside the educational grant.
+
+Permitted reproduction, modification and sharing require retention of applicable license terms, copyright notices and required notices. An educational copy must identify changes and must not be presented as an official release. No general right to transfer the license or sublicense is granted.
+
+3. Other uses
+
+Commercial use of covered components requires separate written permission or an agreement. Examples include professional guiding, preparing paid tours, travel agency work, commercial property searches, commercial analysis of urban infrastructure, corporate use outside the permitted exceptions and incorporation of covered components into commercial products. A standalone public service based on them requires such permission whether paid or free unless it is covered by granted rights.
+
+An organization's nonprofit, charitable or public-interest status does not by itself confer rights outside permitted educational uses. The Licensor may grant individual royalty-free written permission.
+
+4. Materials and earlier rights
+
+The License governs covered software components. Publicly available geographic facts and a user's routes, GPS tracks, notes and photos retain their own legal status. A user may deal with lawfully created material, including publishing it where the necessary rights are held. Changing the software license does not by itself alter rights in that material. Third-party rights and external source terms remain applicable. The Operator may not independently sell user material, use it for advertising or train AI on it.
+
+Rights lawfully granted earlier for different versions or under other terms remain subject to those grants. This License applies to expressly identified versions without retroactive changes to prior grants.
+
+5. Acceptance
+
+The approved edition will be made available before the Licensee exercises rights it grants. Express assent to the edition presented or exercise of rights granted by that edition constitutes acceptance to the extent allowed by law. Acts authorised by law, an earlier license or independent permission do not by themselves constitute acceptance. Acceptance of service Terms is separate. A local acknowledgement is voluntary, does not verify identity and does not carry over between editions or products. Access to local recording and a user's own saved material does not depend on that acknowledgement.
+
+6. Breach and termination
+
+Before restricting or terminating the License for breach, the Licensor gives advance notice describing the breach and proposed action. A remediable breach must be given a reasonable time to cure. Immediate action requires a lawful basis, including where needed to protect safety or third-party rights. The Licensor may terminate for an unremedied material breach as allowed by applicable law. User material must not be deleted as a sanction. There is no automatic technical block based on commercial status.
+
+7. Warranties, law and disputes
+
+To the extent permitted by law, the software is provided AS IS and AS AVAILABLE. GPS and map data may be inaccurate and places or external sources may be unavailable. Users must assess actual route safety and access conditions. Mandatory warranties, liability that cannot be limited by agreement and statutory remedies remain available.
+
+Russian Federation law applies, subject to mandatory protections under applicable law. The parties seek to resolve disputes through negotiation and then before a competent court. Mandatory pre-litigation procedures apply where required by law. Consumers retain statutory venue choices. Separate agreements may provide other lawful terms. Where translations differ, the Russian text prevails to the extent permitted by applicable law and any separate agreement.
+
+The separate royalty-free permission for historical versions, including commercial use, is published alongside this License in HISTORICAL-VERSIONS.md. It applies only to the expressly listed revisions. Lawfully granted prior rights and third-party license terms remain in effect.
+
+The repository-specific scope, publication boundary and third-party exclusions are set out in PEUL-SCOPE.md. The historical-version permission is set out in HISTORICAL-VERSIONS.md.
